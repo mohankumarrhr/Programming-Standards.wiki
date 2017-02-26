@@ -9,11 +9,24 @@ The main thing to remember when writing comments is they are for any developer t
 
 ```
 /**
- * The first sentence should be a high level overview of the function provided by the class or method.  
- * It should contain complete sentences, and have line breaks so that the no line goes beyond 120 characters. 
+ * @author: CREATOR_NAME (ORGANIZATION_NAME)
+ * @version: 1.0 (MM/DD/YYYY)
+ * @original-requirement:
+ * The first sentence should be a high level overview of the function provided by the class or method.
+ * It should contain complete sentences, and have line breaks so that the no line goes beyond 120 characters.
  * It should use the /** syntax with a * on every line, ending with a **/ formatted like this comment.
+ *  
+ * @version: 2.0 (MM/DD/YYYY)
+ * Any changes described at a high level
+ *
+ * Rev 3 (MM/DD/YYYY)
+ * Any changes described at a high level
+ *
+ * @unit-test: {name of the Class with UnitTest(s) that cover this class}
+ * 
+ * Object(s) Referenced: Account, Contact
  **/
- ```
+```
  - Parameters and return values should be documented using the @param and @returns keywords.
  
 ```
@@ -28,12 +41,24 @@ The main thing to remember when writing comments is they are for any developer t
  - Getters and Setters are excluded from requiring comments unless there is special handling in either 
  method.
  - All methods should have  blank line following the curly bracket ending the method.
- - If there is a piece of code that is complex or confusing then add a comment to detail the functionality.  If you 
- would need to comment on it in a pull request then you should comment on it in the code.
+ - If there is a piece of code that is complex or confusing then add a comment to detail the functionality.
  
 ```
 /**
+ * @author: Mohan Kumar (Feuji Inc)
+ * @version: 1.0 (MM/DD/YYYY)
+ * @original-requirement:
  * The LeadProcess class is used to process Leads in a Batchable fashion.
+ *  
+ * @version: 2.0 (MM/DD/YYYY)
+ * Any changes described at a high level
+ *
+ * Rev 3 (MM/DD/YYYY)
+ * Any changes described at a high level
+ *
+ * @unit-test: {name of the Class with UnitTest(s) that cover this class}
+ * 
+ * Object(s) Referenced: Account, Contact
  **/
 global class LeadProcessor implements Database.Batchable<sObject> {
 
@@ -50,7 +75,7 @@ global class LeadProcessor implements Database.Batchable<sObject> {
      **/ 
     global Database.QueryLocator start(Database.BatchableContext bc) {
 		return Database.getQueryLocator(
-        'Select Id, LeadSource FROM Lead'
+        'SELECT Id, LeadSource FROM Lead'
         );
     }
 
@@ -65,7 +90,7 @@ global class LeadProcessor implements Database.Batchable<sObject> {
             // Update the LeadSource field for every Lead to the value Dreamforce.
             l.LeadSource = 'Dreamforce';
         }
-        update leads;
+        UPDATE leads;
     }    
 
     /**
@@ -82,8 +107,6 @@ global class LeadProcessor implements Database.Batchable<sObject> {
 ``` 
 
 ###Documentation Anti-patterns
-- No not reference dates or ticket numbers in comments. Tickets and when code is committed is tied to code changes through code repository commits so adding it in comments value. 
-- Do not use the @author tag (it's our code remember).
 - Avoid simply repeating the method name in your comments.  The comment is intended to inform the reader about the function of the code.
 
 ```
@@ -106,7 +129,7 @@ Unit tests serve several purposes.
 - Tests should cover both the success and failure conditions of execution & test methods must have asserts in them.
 - Use utility methods to update the data required by the test.  
 - Be sure to follow the [DRY](https://en.wikipedia.org/wiki/Don't_repeat_yourself) rule if you write a utility that could be reused in other tests.  Don't just copy and paste.
-- Test classes should be named according to the class they are testing.  `Test` should be appended to the Class name under test so that the files are grouped together. AddCreditCard.cls -> AddCreditCardTest.cls
+- Test classes should be named according to the class they are testing.  `Test` should be appended to the Class name under test so that the files are grouped together. LeadProcessor.cls -> LeadProcessorTest.cls
 - If a bug is found in the code and you fix it, be sure to add a text to verify that the bug has been fixed.
 
 If you are finding it hard to write tests for the method you should go back and revisit the logic and determine is there is an opportunity to refactor the method to make it easier to test. 
