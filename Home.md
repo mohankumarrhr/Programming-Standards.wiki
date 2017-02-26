@@ -41,6 +41,7 @@ The main thing to remember when writing comments is they are for any developer t
  - Getters and Setters are excluded from requiring comments unless there is special handling in either 
  method.
  - All methods should have  blank line following the curly bracket ending the method.
+ - All lines in the code should have proper/clean indentation
  - If there is a piece of code that is complex or confusing then add a comment to detail the functionality.
  
 ```
